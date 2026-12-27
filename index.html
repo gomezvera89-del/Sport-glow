@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0d12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sport & Glow v2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0d12;
+      --card: #16161f;
+      --card-2: #1e1e2b;
+      --crimson: #be123c;
+      --rose-red: #e11d48;
+      --pink: #f472b6;
+      --coral: #fb7185;
+      --silver: #cbd5e1;
+      --silver-muted: #94a3b8;
+      --border: rgba(203, 213, 225, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .bg-glow {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(225, 29, 72, 0.16), transparent 38%),
+        radial-gradient(circle at 92% 8%, rgba(244, 114, 182, 0.12), transparent 36%),
+        var(--bg);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(30, 30, 43, 0.88) 0%, rgba(22, 22, 31, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .card-soft {
+      background: var(--card-2);
+      border: 1px solid rgba(203, 213, 225, 0.14);
+      border-radius: 0.95rem;
+    }
+
+    .gradient-rose {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 45%, #f472b6 100%);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #f8fafc 0%, #f472b6 55%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .chrome-text {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 65%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 52%, #f472b6 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.32);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-chrome {
+      background: linear-gradient(180deg, rgba(203, 213, 225, 0.16) 0%, rgba(148, 163, 184, 0.08) 100%);
+      color: #e2e8f0;
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-chrome:active { transform: scale(0.97); }
+
+    .input-dark {
+      background: #0f0f16;
+      border: 1px solid rgba(203, 213, 225, 0.2);
+      color: #f8fafc;
+      border-radius: 0.7rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-dark:focus {
+      border-color: #f472b6;
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.22);
+    }
+
+    .bottom-nav {
+      background: rgba(13, 13, 18, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(203, 213, 225, 0.2);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      color: #94a3b8;
+      transition: color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-btn.active {
+      color: #fff;
+    }
+    .nav-btn.active .nav-pill {
+      background: linear-gradient(135deg, rgba(190, 18, 60, 0.35), rgba(244, 114, 182, 0.25));
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #f9a8d4;
+    }
+
+    .set-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 0.45rem;
+      border: 1.5px solid rgba(203, 213, 225, 0.4);
+      background: #0e0e15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .set-checkbox:checked {
+      background: linear-gradient(135deg, #e11d48, #f472b6);
+      border-color: #fbcfe8;
+      box-shadow: 0 0 10px rgba(244, 114, 182, 0.45);
+    }
+    .set-checkbox:checked::after {
+      content: "✓";
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .yt-thumb {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(203, 213, 225, 0.24);
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1b1b26 0%, #2d1424 55%, #111118 100%);
+      display: block;
+    }
+    .yt-play-btn {
+      width: 3rem;
+      height: 2.1rem;
+      background: #e11d48;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      transition: transform 0.15s ease;
+    }
+    .yt-thumb:active .yt-play-btn,
+    .yt-thumb:hover .yt-play-btn {
+      transform: scale(1.08);
+    }
+
+    @keyframes flashScreen {
+      0%, 100% { box-shadow: inset 0 0 0 0 rgba(244, 63, 94, 0); }
+      50% { box-shadow: inset 0 0 80px 16px rgba(244, 63, 94, 0.55); }
+    }
+    .flash-alert {
+      animation: flashScreen 0.55s ease-in-out 3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(203, 213, 225, 0.25); border-radius: 99px; }
+  </style>
+</head>
+<body class="bg-glow antialiased">
+  <div id="app" class="max-w-md mx-auto min-h-screen flex flex-col relative pb-24">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 px-4 pt-3 pb-2.5 backdrop-blur-md bg-[#0d0d12]/85 border-b border-slate-300/15">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl gradient-rose flex items-center justify-center shadow-lg border border-white/25">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6.5 6.5v11M17.5 6.5v11"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold tracking-tight leading-none">
+              <span class="chrome-text">Sport &amp; Glow</span> <span class="gradient-text">v2</span>
+            </h1>
+            <p id="header-subtitle" class="text-[11px] text-slate-400 mt-0.5">Tableau de bord • Cercles du jour</p>
+          </div>
+        </div>
+        <button onclick="switchTab('accueil')" class="text-[11px] px-2.5 py-1.5 rounded-full btn-chrome font-semibold flex items-center gap-1.5" title="Sauvegarde locale active">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Auto
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 px-4 pt-4 space-y-4 fade-in"></main>
+
+    <!-- Bottom Fixed Navigation (5 tabs) -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40">
+      <div class="max-w-md mx-auto grid grid-cols-5 px-1 pt-1.5 pb-2">
+        <button data-tab="accueil" onclick="switchTab('accueil')" class="nav-btn active flex flex-col items-center gap-1 py-1">
+          <span class="nav-pill px-3 py-1 rounded-full transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </span>
+          <span class="text-[10px] font-semibold">Accueil</span>
+        </button>
+
+        <button data-tab="programme" onclick="switchTab('programme')" class="nav-btn flex flex-col items-center gap-1 py-1">
+          <span class="nav-pill px-3 py-1 rounded-full transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6.5 6.5v11M17.5 6.5v11"/>
+            </svg>
+          </span>
+          <span class="text-[10px] font-semibold">Programme</span>
+        </button>
+
+        <button data-tab="chrono" onclick="switchTab('chrono')" class="nav-btn flex flex-col items-center gap-1 py-1">
+          <span class="nav-pill px-3 py-1 rounded-full transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/>
+            </svg>
+          </span>
+          <span class="text-[10px] font-semibold">Chrono</span>
+        </button>
+
+        <button data-tab="nutrition" onclick="switchTab('nutrition')" class="nav-btn flex flex-col items-center gap-1 py-1">
+          <span class="nav-pill px-3 py-1 rounded-full transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+            </svg>
+          </span>
+          <span class="text-[10px] font-semibold">Nutrition</span>
+        </button>
+
+        <button data-tab="bilan" onclick="switchTab('bilan')" class="nav-btn flex flex-col items-center gap-1 py-1">
+          <span class="nav-pill px-3 py-1 rounded-full transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
+          </span>
+          <span class="text-[10px] font-semibold">Bilan</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 px-4 py-2 rounded-full text-xs font-semibold text-white gradient-rose shadow-xl border border-white/25 whitespace-nowrap"></div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div id="modal-box" class="card w-full max-w-md max-h-[88vh] overflow-y-auto p-4 fade-in"></div>
+  </div>
+
+  <!-- Hidden file input for JSON import -->
+  <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)" />
+
+  <script>
+    /*************************************************************************
+     * SPORT & GLOW V2 — OBJECTIFS, BASE ALIMENTS, DONNÉES & LOCALSTORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'sport_glow_2027_v2';
+    const GOALS = {
+      waterMl: 1500,     // 1,5 L
+      kcal: 1800,        // zone verte 1700–1900 kcal
+      kcalMin: 1700,
+      kcalMax: 1900,
+      prot: 135,         // g
+      carbs: 190,        // g
+      fat: 55            // g
+    };
+
+    function makeRecipeSvg(title, emoji, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="360" fill="url(#g)"/>
+        <circle cx="540" cy="70" r="140" fill="rgba(255,255,255,0.08)"/>
+        <circle cx="90" cy="310" r="120" fill="rgba(0,0,0,0.22)"/>
+        <text x="50%" y="46%" font-size="92" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+        <text x="50%" y="76%" font-family="Inter, sans-serif" font-weight="700" font-size="26" fill="#ffffff" text-anchor="middle" opacity="0.96">${title}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function getCurrentWeekKey(dateObj = new Date()) {
+      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return `${d.getUTCFullYear()}-S${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function formatDateFR(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    // Mini-base d'aliments fréquents pré-remplie (valeurs réalistes)
+    function buildDefaultFoodDb() {
+      return [
+        { id: 'f1', name: 'Viande hachée 5%', unit: 'g', ref: 100, kcal: 121, p: 20.5, g: 0, l: 4.5 },
+        { id: 'f2', name: 'Viande hachée 15%', unit: 'g', ref: 100, kcal: 215, p: 18, g: 0, l: 15 },
+        { id: 'f3', name: 'Sardine', unit: 'g', ref: 100, kcal: 208, p: 24.6, g: 0, l: 11.5 },
+        { id: 'f4', name: 'Thon au naturel', unit: 'g', ref: 100, kcal: 116, p: 26, g: 0, l: 1 },
+        { id: 'f5', name: 'Wrap (tortilla)', unit: 'unité', ref: 1, kcal: 185, p: 5, g: 31, l: 4.5 },
+        { id: 'f6', name: 'Pâtes cuites', unit: 'g', ref: 100, kcal: 155, p: 5.5, g: 30, l: 1 },
+        { id: 'f7', name: 'Riz cuit', unit: 'g', ref: 100, kcal: 130, p: 2.7, g: 28, l: 0.3 },
+        { id: 'f8', name: 'Pois chiches cuits', unit: 'g', ref: 100, kcal: 140, p: 8, g: 22, l: 2.5 },
+        { id: 'f9', name: 'Kiwi', unit: 'unité', ref: 1, kcal: 42, p: 0.8, g: 10, l: 0.4 },
+        { id: 'f10', name: 'Pomme', unit: 'unité', ref: 1, kcal: 80, p: 0.4, g: 21, l: 0.3 },
+        { id: 'f11', name: 'Banane', unit: 'unité', ref: 1, kcal: 105, p: 1.3, g: 27, l: 0.4 },
+        { id: 'f12', name: 'Fromage blanc 0%', unit: 'g', ref: 100, kcal: 45, p: 7.8, g: 3.8, l: 0.1 },
+        { id: 'f13', name: 'Fromage blanc 3%', unit: 'g', ref: 100, kcal: 70, p: 7.5, g: 3.8, l: 3 },
+        { id: 'f14', name: 'Skyr', unit: 'g', ref: 100, kcal: 62, p: 10.5, g: 4, l: 0.2 },
+        { id: 'f15', name: 'Raisin', unit: 'g', ref: 100, kcal: 69, p: 0.7, g: 18, l: 0.2 },
+        { id: 'f16', name: 'Tomate', unit: 'g', ref: 100, kcal: 18, p: 0.9, g: 3.9, l: 0.2 },
+        { id: 'f17', name: 'Courgette', unit: 'g', ref: 100, kcal: 17, p: 1.2, g: 3.1, l: 0.3 },
+        { id: 'f18', name: 'Concombre', unit: 'g', ref: 100, kcal: 15, p: 0.7, g: 3.6, l: 0.1 },
+        { id: 'f19', name: 'Oignon jaune', unit: 'g', ref: 100, kcal: 40, p: 1.1, g: 9.3, l: 0.1 },
+        { id: 'f20', name: 'Oignon rouge', unit: 'g', ref: 100, kcal: 40, p: 1.1, g: 9.3, l: 0.1 },
+        { id: 'f21', name: 'Œuf / œufs brouillés', unit: 'unité', ref: 1, kcal: 78, p: 6.5, g: 0.6, l: 5.5 },
+        { id: 'f22', name: 'Dinde (blanc)', unit: 'g', ref: 100, kcal: 115, p: 24, g: 0, l: 1.8 },
+        { id: 'f23', name: 'Poulet (blanc)', unit: 'g', ref: 100, kcal: 120, p: 23, g: 0, l: 2.6 },
+        { id: 'f24', name: 'Lardons fumés', unit: 'g', ref: 100, kcal: 270, p: 16, g: 1, l: 22 },
+        { id: 'f25', name: 'Dés de jambon', unit: 'g', ref: 100, kcal: 110, p: 20, g: 1, l: 2.8 },
+        { id: 'f26', name: 'Pomme de terre', unit: 'g', ref: 100, kcal: 85, p: 2, g: 19, l: 0.1 },
+        { id: 'f27', name: 'Patate douce', unit: 'g', ref: 100, kcal: 86, p: 1.6, g: 20, l: 0.1 },
+        { id: 'f28', name: 'Sauté de porc', unit: 'g', ref: 100, kcal: 165, p: 21, g: 0, l: 9 },
+        { id: 'f29', name: 'Poisson pané (Lidl)', unit: 'g', ref: 100, kcal: 205, p: 12, g: 18, l: 9.5 },
+        { id: 'f30', name: 'Fromage râpé (cheddar)', unit: 'g', ref: 100, kcal: 402, p: 25, g: 1.3, l: 33 },
+        { id: 'f31', name: 'Feta', unit: 'g', ref: 100, kcal: 264, p: 14, g: 4, l: 21 },
+        { id: 'f32', name: 'Sauce tomate', unit: 'g', ref: 100, kcal: 38, p: 1.4, g: 7, l: 0.5 },
+        { id: 'f33', name: 'Carotte', unit: 'g', ref: 100, kcal: 41, p: 0.9, g: 10, l: 0.2 },
+        { id: 'f34', name: 'Houmous', unit: 'g', ref: 100, kcal: 235, p: 7.5, g: 14, l: 17 },
+        { id: 'f35', name: 'Haricots rouges cuits', unit: 'g', ref: 100, kcal: 127, p: 8.7, g: 22.8, l: 0.5 },
+        { id: 'f36', name: 'Maïs doux', unit: 'g', ref: 100, kcal: 96, p: 3.4, g: 21, l: 1.5 }
+      ];
+    }
+
+    // 8 séances principales avec liens YouTube fiables
+    function buildDefaultSessions() {
+      return [
+        {
+          id: 's1', number: 1,
+          title: 'Séance 1 — Bas guidé + dos',
+          meta: '45–50 min • 1–2 reps en réserve',
+          warmup: '5 min tapis marche rapide (pente 2–3%) + mobilité épaules/hanches',
+          finisher: '15 min marche inclinée (pente 5–6%)',
+          exercises: [
+            { id: 's1_e1', name: 'Presse à cuisses guidée', sets: 3, reps: '10–12', weight: '30', unit: 'kg', tip: 'Repère : 20–40 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=sfQKHQ2RWeo' },
+            { id: 's1_e2', name: 'Leg curl assis ou allongé', sets: 3, reps: '12', weight: '20', unit: 'kg', tip: 'Repère : 15–25 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=t9sTSr-JYSs' },
+            { id: 's1_e3', name: 'Tirage horizontal poulie/machine', sets: 3, reps: '12', weight: '20', unit: 'kg', tip: 'Repère : 15–25 kg, omoplates serrées', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=92kb9OuHKgc' },
+            { id: 's1_e4', name: 'Gainage planche avant-bras', sets: 3, reps: '25–30 s', weight: '0', unit: 'PDC', tip: 'Stop si le bas du dos tire', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+planche+avant+bras' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's2', number: 2,
+          title: 'Séance 2 — Pecs + dos',
+          meta: '45–50 min • Contrôle & posture',
+          warmup: '5 min vélo ou rameur doux',
+          finisher: '15 min alternance 2 min marche rapide / 1 min récup',
+          exercises: [
+            { id: 's2_e1', name: 'Développé machine / pecs guidés', sets: 3, reps: '10–12', weight: '15', unit: 'kg', tip: 'Repère : 10–20 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+developpe+machine+pecs' },
+            { id: 's2_e2', name: 'Tirage vertical poulie devant', sets: 3, reps: '12', weight: '20', unit: 'kg', tip: 'Repère : 15–25 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/shorts/7Ujn5OW2XXA' },
+            { id: 's2_e3', name: 'Face pull poulie ou élévations latérales', sets: 3, reps: '12–15', weight: '7.5', unit: 'kg', tip: 'Face pull 5–15 kg ou élévations 2–4 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+face+pull+poulie' },
+            { id: 's2_e4', name: 'Bird-dog lent au sol', sets: 3, reps: '8 / côté', weight: '0', unit: 'PDC', tip: 'Dos neutre, mouvement lent', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+bird+dog+exercice' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's3', number: 3,
+          title: 'Séance 3 — Bas + dos',
+          meta: '45–50 min • Progression douce',
+          warmup: '5 min marche rapide (pente 3%)',
+          finisher: '18 min marche inclinée (pente 6–7%)',
+          exercises: [
+            { id: 's3_e1', name: 'Presse à cuisses guidée', sets: 3, reps: '12', weight: '32.5', unit: 'kg', tip: 'Légère hausse si S1 sans douleur lombaire', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=sfQKHQ2RWeo' },
+            { id: 's3_e2', name: 'Leg curl machine', sets: 3, reps: '12–15', weight: '20', unit: 'kg', tip: 'Descente contrôlée', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=t9sTSr-JYSs' },
+            { id: 's3_e3', name: 'Tirage horizontal machine', sets: 3, reps: '12–15', weight: '20', unit: 'kg', tip: 'Focus omoplates', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=92kb9OuHKgc' },
+            { id: 's3_e4', name: 'Gainage latéral sur genoux', sets: 2, reps: '25 s / côté', weight: '0', unit: 'PDC', tip: 'Alignement épaule–hanche–genou', checkedSets: [false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+lateral+genoux' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's4', number: 4,
+          title: 'Séance 4 — Haut + anti-rotation',
+          meta: '45–50 min • Stabilité du tronc',
+          warmup: '5 min rameur/vélo doux',
+          finisher: '18 min fractionné doux (2 min vif / 2 min calme)',
+          exercises: [
+            { id: 's4_e1', name: 'Développé machine', sets: 3, reps: '12', weight: '15', unit: 'kg', tip: 'Ne pas hausser les épaules', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+developpe+machine+pecs' },
+            { id: 's4_e2', name: 'Tirage vertical poulie', sets: 3, reps: '12–15', weight: '20', unit: 'kg', tip: 'Coudes vers les côtes', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/shorts/7Ujn5OW2XXA' },
+            { id: 's4_e3', name: 'Élévations latérales légères', sets: 3, reps: '15', weight: '3', unit: 'kg', tip: 'Repère : 2–4 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+elevations+laterales+halteres' },
+            { id: 's4_e4', name: 'Pallof press poulie légère ou bird-dog', sets: 3, reps: '8–10 / côté', weight: '7.5', unit: 'kg', tip: 'Repère : 5–10 kg', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+pallof+press+poulie' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's5', number: 5,
+          title: 'Séance 5 — Bas + dos (volume +)',
+          meta: '50 min • +1 série presse & tirage',
+          warmup: '5 min tapis pente 3%',
+          finisher: '20 min marche inclinée (pente 6–8%)',
+          exercises: [
+            { id: 's5_e1', name: 'Presse à cuisses', sets: 4, reps: '10–12', weight: '35', unit: 'kg', tip: '+1 série par rapport à S1/S3', checkedSets: [false, false, false, false], videoUrl: 'https://www.youtube.com/watch?v=sfQKHQ2RWeo' },
+            { id: 's5_e2', name: 'Leg curl machine', sets: 3, reps: '12–15', weight: '22.5', unit: 'kg', tip: 'Amplitude complète', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=t9sTSr-JYSs' },
+            { id: 's5_e3', name: 'Tirage horizontal machine', sets: 4, reps: '12', weight: '22.5', unit: 'kg', tip: 'Focus haut du dos / posture', checkedSets: [false, false, false, false], videoUrl: 'https://www.youtube.com/watch?v=92kb9OuHKgc' },
+            { id: 's5_e4', name: 'Planche avant-bras', sets: 3, reps: '35–40 s', weight: '0', unit: 'PDC', tip: 'Pas de banc à lombaires', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+planche+avant+bras' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's6', number: 6,
+          title: 'Séance 6 — Haut + posture',
+          meta: '50 min • Posture & épaules',
+          warmup: '5 min vélo/rameur',
+          finisher: '20 min marche rapide / fractionné doux (2 min vif / 1 min 30 calme)',
+          exercises: [
+            { id: 's6_e1', name: 'Développé machine', sets: 3, reps: '12', weight: '17.5', unit: 'kg', tip: 'Poitrine fière', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+developpe+machine+pecs' },
+            { id: 's6_e2', name: 'Tirage vertical poulie', sets: 3, reps: '12–15', weight: '22.5', unit: 'kg', tip: 'Buste légèrement incliné', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/shorts/7Ujn5OW2XXA' },
+            { id: 's6_e3', name: 'Face pull poulie', sets: 3, reps: '15', weight: '10', unit: 'kg', tip: 'Tire vers le front, coudes hauts', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+face+pull+poulie' },
+            { id: 's6_e4', name: 'Bird-dog lent', sets: 3, reps: '10 / côté', weight: '0', unit: 'PDC', tip: 'Garde 1 s en haut', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+bird+dog+exercice' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's7', number: 7,
+          title: 'Séance 7 — Bas + dos (tempo)',
+          meta: '50–55 min • Tempo lent à la descente',
+          warmup: '5 min marche rapide pente 3%',
+          finisher: '20 min marche inclinée (pente 7–8%)',
+          exercises: [
+            { id: 's7_e1', name: 'Presse à cuisses', sets: 4, reps: '12', weight: '35', unit: 'kg', tip: 'Tempo lent à la descente (3 s)', checkedSets: [false, false, false, false], videoUrl: 'https://www.youtube.com/watch?v=sfQKHQ2RWeo' },
+            { id: 's7_e2', name: 'Leg curl machine', sets: 3, reps: '12–15', weight: '22.5', unit: 'kg', tip: 'Pause 1 s en contraction', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/watch?v=t9sTSr-JYSs' },
+            { id: 's7_e3', name: 'Tirage horizontal poulie/machine', sets: 4, reps: '12–15', weight: '22.5', unit: 'kg', tip: 'Poitrine sortie, sans élan', checkedSets: [false, false, false, false], videoUrl: 'https://www.youtube.com/watch?v=92kb9OuHKgc' },
+            { id: 's7_e4', name: 'Planche avant-bras + gainage latéral', sets: 4, reps: '2×40 s face + 2×25 s/côté', weight: '0', unit: 'PDC', tip: 'Alterner face puis chaque côté', checkedSets: [false, false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+planche+et+lateral' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 's8', number: 8,
+          title: 'Séance 8 — Haut + anti-rotation',
+          meta: '50 min • Clôture cycle débutant',
+          warmup: '5 min rameur/vélo',
+          finisher: '20 min incliné ou fractionné doux',
+          exercises: [
+            { id: 's8_e1', name: 'Développé machine', sets: 3, reps: '12–15', weight: '17.5', unit: 'kg', tip: 'Contrôle total', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+developpe+machine+pecs' },
+            { id: 's8_e2', name: 'Tirage vertical poulie', sets: 3, reps: '12–15', weight: '22.5', unit: 'kg', tip: 'Épaules basses', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/shorts/7Ujn5OW2XXA' },
+            { id: 's8_e3', name: 'Élévations latérales légères', sets: 3, reps: '15', weight: '3.5', unit: 'kg', tip: 'Sans balancer le buste', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+elevations+laterales+halteres' },
+            { id: 's8_e4', name: 'Pallof press poulie (anti-rotation)', sets: 3, reps: '10 / côté', weight: '10', unit: 'kg', tip: 'Bassin parfaitement fixe', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+pallof+press+poulie' }
+          ],
+          notes: '', completed: false, completedDate: null
+        }
+      ];
+    }
+
+    // 4 séances bonus
+    function buildBonusSessions() {
+      return [
+        {
+          id: 'b1', number: 1, isBonus: true,
+          title: 'Bonus 1 — Fessiers & épaules',
+          meta: 'Express • 35–40 min',
+          warmup: '5 min marche inclinée douce',
+          finisher: '15–20 min marche inclinée',
+          exercises: [
+            { id: 'b1_e1', name: 'Hip thrust machine ou pont fessier au sol', sets: 3, reps: '12–15', weight: '20', unit: 'kg', tip: 'Contracte fort en haut (1 s)', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+hip+thrust+machine+debutant' },
+            { id: 'b1_e2', name: 'Élévations latérales légères', sets: 3, reps: '15', weight: '3', unit: 'kg', tip: 'Épaules basses', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+elevations+laterales+halteres' },
+            { id: 'b1_e3', name: 'Gainage latéral', sets: 2, reps: '25 s / côté', weight: '0', unit: 'PDC', tip: 'Bassin bien aligné', checkedSets: [false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+lateral' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 'b2', number: 2, isBonus: true,
+          title: 'Bonus 2 — Fessiers & épaules',
+          meta: 'Express • 35–40 min',
+          warmup: '5 min marche inclinée douce',
+          finisher: '15–20 min marche inclinée',
+          exercises: [
+            { id: 'b2_e1', name: 'Hip thrust machine ou pont fessier', sets: 3, reps: '12–15', weight: '22.5', unit: 'kg', tip: 'Légère progression ou tempo contrôlé', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+hip+thrust+machine+debutant' },
+            { id: 'b2_e2', name: 'Élévations latérales légères', sets: 3, reps: '15', weight: '3', unit: 'kg', tip: 'Contrôle la descente', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+elevations+laterales+halteres' },
+            { id: 'b2_e3', name: 'Gainage latéral', sets: 2, reps: '25–30 s / côté', weight: '0', unit: 'PDC', tip: 'Respiration régulière', checkedSets: [false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+lateral' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 'b3', number: 3, isBonus: true,
+          title: 'Bonus 3 — Fessiers & épaules',
+          meta: 'Express • 40 min',
+          warmup: '5 min marche inclinée douce',
+          finisher: '20 min marche inclinée',
+          exercises: [
+            { id: 'b3_e1', name: 'Hip thrust machine ou pont fessier', sets: 3, reps: '12–15', weight: '25', unit: 'kg', tip: 'Amplitude complète', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+hip+thrust+machine+debutant' },
+            { id: 'b3_e2', name: 'Élévations latérales légères', sets: 3, reps: '15', weight: '3.5', unit: 'kg', tip: 'Sans élan', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+elevations+laterales+halteres' },
+            { id: 'b3_e3', name: 'Gainage latéral', sets: 2, reps: '30 s / côté', weight: '0', unit: 'PDC', tip: 'Garde les hanches hautes', checkedSets: [false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+lateral' }
+          ],
+          notes: '', completed: false, completedDate: null
+        },
+        {
+          id: 'b4', number: 4, isBonus: true,
+          title: 'Bonus 4 — Fessiers & épaules',
+          meta: 'Express • 40 min',
+          warmup: '5 min marche inclinée douce',
+          finisher: '20 min marche inclinée',
+          exercises: [
+            { id: 'b4_e1', name: 'Hip thrust machine ou pont fessier', sets: 3, reps: '12–15', weight: '25', unit: 'kg', tip: 'Focus brûlure fessiers', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+hip+thrust+machine+debutant' },
+            { id: 'b4_e2', name: 'Élévations latérales légères', sets: 3, reps: '15', weight: '3.5', unit: 'kg', tip: 'Brûlure épaules contrôlée', checkedSets: [false, false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+elevations+laterales+halteres' },
+            { id: 'b4_e3', name: 'Gainage latéral', sets: 2, reps: '30 s / côté', weight: '0', unit: 'PDC', tip: 'Propre jusqu\'à la fin', checkedSets: [false, false], videoUrl: 'https://www.youtube.com/results?search_query=tuto+short+gainage+lateral' }
+          ],
+          notes: '', completed: false, completedDate: null
+        }
+      ];
+    }
+
+    // 7 recettes pré-remplies avec valeurs numériques pour l'ajout direct au journal
+    function buildDefaultRecipes() {
+      return [
+        {
+          id: 'r1',
+          title: 'Wrap jambon, fromage frais ail & fines herbes',
+          image: makeRecipeSvg('Wrap Jambon & Herbes', '🌯', '#881337', '#be185d'),
+          kcal: 380, p: 24, g: 36, l: 14,
+          ingredients: ['1 galette wrap blé ou complet', '2 tranches de jambon blanc', '2 c. à s. de fromage frais ail et fines herbes', 'Quelques feuilles de salade', 'Poivre noir'],
+          steps: 'Tartine la galette de fromage frais ail et fines herbes. Ajoute la salade et le jambon. Roule bien serré, coupe en deux et déguste frais.'
+        },
+        {
+          id: 'r2',
+          title: 'Carbonara à la française (crème & lardons)',
+          image: makeRecipeSvg('Carbonara Française', '🍝', '#7f1d1d', '#9f1239'),
+          kcal: 590, p: 24, g: 62, l: 26,
+          ingredients: ['100 g de pâtes', '75 g de lardons fumés', '10 cl de crème fraîche épaisse ou légère', '1 jaune d\'œuf', 'Fromage râpé (cheddar ou parmesan)', 'Sel, poivre'],
+          steps: 'Fais cuire les pâtes al dente. Fais dorer les lardons à sec dans une poêle. Ajoute la crème hors du feu, mélange avec les pâtes égouttées, le fromage et le jaune d\'œuf.'
+        },
+        {
+          id: 'r3',
+          title: 'Salade pois chiches, feta, tomate & oignon rouge',
+          image: makeRecipeSvg('Salade Pois Chiches & Feta', '🥗', '#9d174d', '#e11d48'),
+          kcal: 410, p: 18, g: 44, l: 17,
+          ingredients: ['150 g de pois chiches cuits rincés', '60 g de feta émiettée', '2 tomates mûres', '1/4 d\'oignon rouge émincé fin', 'Jus d\'1/2 citron', '1 filet d\'huile d\'olive', 'Sel, poivre'],
+          steps: 'Coupe les tomates en dés et émince finement l\'oignon rouge. Mélange avec les pois chiches égouttés et la feta. Assaisonne avec le citron, l\'huile d\'olive, sel et poivre.'
+        },
+        {
+          id: 'r4',
+          title: 'Wrap fromage blanc et thon',
+          image: makeRecipeSvg('Wrap Thon & Fromage Blanc', '🐟', '#831843', '#db2777'),
+          kcal: 350, p: 31, g: 34, l: 8,
+          ingredients: ['1 galette wrap', '1 petite boîte de thon au naturel égouttée', '2 c. à s. de fromage blanc 0% ou 3%', '1 c. à c. de moutarde ou citron', 'Salade ou concombre', 'Sel, poivre'],
+          steps: 'Mélange le thon émietté avec le fromage blanc, citron, sel et poivre. Étale sur le wrap avec la salade ou concombre, puis roule serré.'
+        },
+        {
+          id: 'r5',
+          title: 'Riz cantonnais maison',
+          image: makeRecipeSvg('Riz Cantonnais', '🍚', '#701a75', '#be123c'),
+          kcal: 490, p: 21, g: 66, l: 14,
+          ingredients: ['150 g de riz cuit refroidi', '1 œuf', '60 g de dés de jambon', '50 g de petits pois', '1 filet d\'huile', '1 c. à s. de sauce soja'],
+          steps: 'Fais brouiller l\'œuf puis réserve. Fais revenir petits pois et jambon 2 min, ajoute le riz, l\'œuf et la sauce soja. Fais sauter 3–4 min.'
+        },
+        {
+          id: 'r6',
+          title: 'Pâtes au poulet & curry',
+          image: makeRecipeSvg('Pâtes Poulet Curry', '🍛', '#9a3412', '#be123c'),
+          kcal: 515, p: 38, g: 60, l: 12,
+          ingredients: ['180 g de pâtes cuites', '130 g de blanc de poulet en dés', '100 g de fromage blanc ou crème légère', '1 c. à c. de curry doux', '1/2 oignon jaune émincé', 'Sel, poivre'],
+          steps: 'Fais revenir l\'oignon et le poulet dans une poêle. Ajoute le curry, puis la crème légère ou le fromage blanc hors du feu. Mélange avec les pâtes cuites bien chaudes.'
+        },
+        {
+          id: 'r7',
+          title: 'Chili con carne express',
+          image: makeRecipeSvg('Chili con Carne', '🌶️', '#7f1d1d', '#b91c1c'),
+          kcal: 465, p: 34, g: 48, l: 12,
+          ingredients: ['120 g de viande hachée 5%', '120 g de haricots rouges cuits', '60 g de maïs doux', '120 g de sauce tomate', '1/2 oignon rouge ou jaune', 'Épices chili / paprika / cumin'],
+          steps: 'Fais revenir l\'oignon puis la viande hachée avec les épices. Ajoute la sauce tomate, les haricots rouges et le maïs rincés. Laisse mijoter 8–10 min à feu doux.'
+        }
+      ];
+    }
+
+    function getDefaultState() {
+      return {
+        pinnedNotes: 'Priorité : 135g de protéines/jour & 1,5L d\'eau • 1–2 reps en réserve sur les machines guidées • Stop gainage si le bas du dos tire.',
+        activeProgramOpen: true,
+        bonusWindowOpen: false,
+        selectedSessionId: null,
+        selectedIsBonus: false,
+        programs: [
+          {
+            id: 'prog_debutant',
+            title: 'Programme Débutant — 8 séances',
+            subtitle: 'Alternance Bas + dos & Pecs + dos • Machines guidées',
+            sessions: buildDefaultSessions(),
+            bonusSessions: buildBonusSessions()
+          }
+        ],
+        weightHistory: {
+          'Presse à cuisses guidée': [
+            { date: '2026-12-14', week: '2026-S51', weight: 25 },
+            { date: '2026-12-21', week: '2026-S52', weight: 30 }
+          ],
+          'Développé machine / pecs guidés': [
+            { date: '2026-12-16', week: '2026-S51', weight: 12.5 },
+            { date: '2026-12-23', week: '2026-S52', weight: 15 }
+          ]
+        },
+        workoutLog: [], // [{ sessionId, title, isBonus, date, week }]
+        cheatMeals: [], // [{ id, date, week, note }]
+        dailyLogs: {},  // { [YYYY-MM-DD]: { waterMl: 0, entries: [{ id, name, kcal, p, g, l, qtyLabel }] } }
+        foodDb: buildDefaultFoodDb(),
+        recipes: buildDefaultRecipes(),
+        shoppingList: [
+          { id: 'sl1', text: 'Galettes wrap (paquet de 6)', checked: false },
+          { id: 'sl2', text: 'Viande hachée 5%, blanc de poulet & thon', checked: false },
+          { id: 'sl3', text: 'Haricots rouges, maïs, sauce tomate & épices chili', checked: false },
+          { id: 'sl4', text: 'Skyr / fromage blanc, feta, pois chiches, tomates', checked: false }
+        ],
+        measurements: []
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'accueil';
+    let bilanWeek = getCurrentWeekKey();
+    let selectedExerciseChart = 'Presse à cuisses guidée';
+    let aestheticsOpen = false;
+    let nutritionSubTab = 'journal'; // 'journal' | 'recettes' | 'courses'
+    let foodSearchQuery = '';
+    let selectedFoodId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          programs: parsed.programs?.length ? parsed.programs : def.programs,
+          foodDb: parsed.foodDb?.length ? parsed.foodDb : def.foodDb,
+          recipes: parsed.recipes?.length ? parsed.recipes : def.recipes,
+          dailyLogs: parsed.dailyLogs || {},
+          cheatMeals: parsed.cheatMeals || []
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Mémoire pleine : pense à exporter en JSON');
+      }
+    }
+
+    function getDayLog(iso = todayISO()) {
+      if (!state.dailyLogs[iso]) {
+        state.dailyLogs[iso] = { waterMl: 0, entries: [] };
+      }
+      return state.dailyLogs[iso];
+    }
+
+    function getDayTotals(iso = todayISO()) {
+      const log = getDayLog(iso);
+      const totals = { kcal: 0, p: 0, g: 0, l: 0, waterMl: log.waterMl || 0 };
+      (log.entries || []).forEach(e => {
+        totals.kcal += Number(e.kcal) || 0;
+        totals.p += Number(e.p) || 0;
+        totals.g += Number(e.g) || 0;
+        totals.l += Number(e.l) || 0;
+      });
+      return {
+        kcal: Math.round(totals.kcal),
+        p: Math.round(totals.p),
+        g: Math.round(totals.g),
+        l: Math.round(totals.l),
+        waterMl: totals.waterMl
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-[-6px]');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-[-6px]');
+      }, 2200);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /*************************************************************************
+     * NAVIGATION
+     *************************************************************************/
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      const sub = {
+        accueil: 'Tableau de bord • Cercles du jour',
+        programme: 'Débutant (8 séances) + Bonus (4)',
+        chrono: 'Pause & Intervalles avec bip sonore',
+        nutrition: 'Journal macros, aliments & recettes',
+        bilan: 'Progression, cheat meals & esthétique'
+      };
+      document.getElementById('header-subtitle').textContent = sub[tab] || '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function render() {
+      const container = document.getElementById('main-content');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      if (currentTab === 'accueil') renderAccueil(container);
+      else if (currentTab === 'programme') renderProgramme(container);
+      else if (currentTab === 'chrono') renderChrono(container);
+      else if (currentTab === 'nutrition') renderNutrition(container);
+      else if (currentTab === 'bilan') renderBilan(container);
+    }
+
+    /*************************************************************************
+     * 1. ONGLET ACCUEIL — CERCLES SVG (EAU, CALORIES, PROTÉINES) + CHEAT MEAL
+     *************************************************************************/
+    function makeMiniRingSVG(percent, colorStart, colorEnd, idSuffix, label, valueText) {
+      const r = 34;
+      const c = 2 * Math.PI * r;
+      const pct = Math.max(0, Math.min(100, percent));
+      const offset = c * (1 - pct / 100);
+      return `
+        <div class="flex flex-col items-center">
+          <div class="relative w-24 h-24 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 84 84">
+              <defs>
+                <linearGradient id="ring_${idSuffix}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${colorStart}"/>
+                  <stop offset="100%" stop-color="${colorEnd}"/>
+                </linearGradient>
+              </defs>
+              <circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(203,213,225,0.14)" stroke-width="8"/>
+              <circle cx="42" cy="42" r="${r}" fill="none" stroke="url(#ring_${idSuffix})" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+                style="transition: stroke-dashoffset 0.35s ease;"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">
+              <span class="text-xs font-extrabold text-white">${escapeHtml(valueText)}</span>
+              <span class="text-[9px] text-slate-400 font-semibold mt-0.5">${Math.round(pct)}%</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-slate-300 mt-1">${escapeHtml(label)}</span>
+        </div>
+      `;
+    }
+
+    function getPrimaryProgram() {
+      return state.programs[0];
+    }
+
+    function renderAccueil(el) {
+      const totals = getDayTotals(todayISO());
+      const waterPct = (totals.waterMl / GOALS.waterMl) * 100;
+      const kcalPct = (totals.kcal / GOALS.kcal) * 100;
+      const protPct = (totals.p / GOALS.prot) * 100;
+      const carbsPct = Math.min(100, (totals.g / GOALS.carbs) * 100);
+      const fatPct = Math.min(100, (totals.l / GOALS.fat) * 100);
+
+      const inGreenZone = totals.kcal >= GOALS.kcalMin && totals.kcal <= GOALS.kcalMax;
+      const todayCheats = state.cheatMeals.filter(cm => cm.date === todayISO());
+
+      const prog = getPrimaryProgram();
+      const mainDone = prog.sessions.filter(s => s.completed).length;
+      const mainTotal = prog.sessions.length;
+      const mainPct = Math.round((mainDone / mainTotal) * 100);
+      const bonusDone = (prog.bonusSessions || []).filter(s => s.completed).length;
+
+      el.innerHTML = `
+        <!-- Cercles du jour (Eau, Calories, Protéines) -->
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider chrome-text">Objectifs du jour</h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${inGreenZone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-slate-500/20 text-slate-300 border border-slate-300/20'}">
+              ${inGreenZone ? 'Zone verte 1700–1900 ✓' : 'Cible : 1700–1900 kcal'}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1 pt-1">
+            ${makeMiniRingSVG(waterPct, '#38bdf8', '#cbd5e1', 'water', 'Eau / 1,5 L', `${(totals.waterMl / 1000).toFixed(2).replace('.', ',')}L`)}
+            ${makeMiniRingSVG(kcalPct, inGreenZone ? '#10b981' : '#be123c', inGreenZone ? '#34d399' : '#fb7185', 'kcal', 'Calories', `${totals.kcal}`)}
+            ${makeMiniRingSVG(protPct, '#e11d48', '#f472b6', 'prot', 'Prot / 135g', `${totals.p}g`)}
+          </div>
+
+          <!-- Barres Glucides & Lipides -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-slate-300 font-semibold">Glucides</span>
+                <span class="text-slate-200 font-bold">${totals.g} / ${GOALS.carbs} g</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#0d0d12] border border-slate-300/15 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-400 transition-all" style="width:${carbsPct}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-slate-300 font-semibold">Lipides</span>
+                <span class="text-slate-200 font-bold">${totals.l} / ${GOALS.fat} g</span>
+              </div>
+              <div class="h-2 rounded-full bg-[#0d0d12] border border-slate-300/15 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-slate-400 to-slate-200 transition-all" style="width:${fatPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons rapides eau -->
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button onclick="addWater(-250)" class="btn-chrome py-2 rounded-xl text-xs font-bold">-250 ml</button>
+            <button onclick="addWater(250)" class="btn-primary py-2 rounded-xl text-xs font-bold">+250 ml</button>
+            <button onclick="addWater(500)" class="btn-primary py-2 rounded-xl text-xs font-bold">+500 ml</button>
+          </div>
+        </section>
+
+        <!-- Bouton Cheat Meal du jour -->
+        <section class="card p-3.5 flex items-center justify-between gap-3 border-pink-400/25">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-white">Cheat Meal</span>
+              ${todayCheats.length ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/25 text-pink-200 border border-pink-400/40">${todayCheats.length} aujourd'hui</span>` : ''}
+            </div>
+            <p class="text-[11px] text-slate-400 truncate mt-0.5">
+              ${todayCheats.length ? escapeHtml(todayCheats[todayCheats.length - 1].note || 'Plaisir enregistré !') : 'Un clic pour le suivre dans ton Bilan'}
+            </p>
+          </div>
+          <button onclick="openCheatMealModal()" class="btn-primary px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
+            Cheat Meal 🍕
+          </button>
+        </section>
+
+        <!-- Progression du programme Débutant -->
+        <section class="card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Programme Débutant</p>
+              <h3 class="text-sm font-extrabold text-white">${mainDone} / ${mainTotal} séances validées</h3>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/35">
+              Bonus : ${bonusDone}/4
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#0d0d12] border border-slate-300/20 overflow-hidden p-[1px]">
+            <div class="h-full rounded-full gradient-rose transition-all duration-500" style="width:${mainPct}%"></div>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button onclick="switchTab('programme')" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold">Aller au programme →</button>
+            <button onclick="switchTab('nutrition')" class="btn-chrome px-3.5 py-2.5 rounded-xl text-xs font-bold">+ Repas</button>
+          </div>
+        </section>
+
+        <!-- Notes épinglées -->
+        <section class="card p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="pinned-notes" class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">📌 Notes épinglées</label>
+            <span class="text-[10px] text-slate-500">Auto</span>
+          </div>
+          <textarea id="pinned-notes" rows="2" oninput="state.pinnedNotes = this.value; saveState();" class="input-dark w-full p-2.5 text-xs resize-none">${escapeHtml(state.pinnedNotes)}</textarea>
+        </section>
+
+        <!-- Export / Import JSON -->
+        <section class="flex gap-2">
+          <button onclick="exportJSON()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">⤓ Export JSON</button>
+          <button onclick="document.getElementById('import-json-input').click()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">⤒ Import JSON</button>
+        </section>
+      `;
+    }
+
+    function addWater(deltaMl) {
+      const log = getDayLog(todayISO());
+      log.waterMl = Math.max(0, (log.waterMl || 0) + deltaMl);
+      saveState();
+      render();
+      showToast(deltaMl > 0 ? `+${deltaMl} ml ajoutés 💧` : `${deltaMl} ml`);
+    }
+
+    function openCheatMealModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold text-white">Enregistrer un Cheat Meal 🍕</h3>
+        <p class="text-[11px] text-slate-400 mt-1">Il sera ajouté à l'historique dans ton onglet Bilan.</p>
+        <input id="cheat-note" type="text" placeholder="Ex: Burger frites, pizza..." class="input-dark w-full px-3 py-2.5 text-xs mt-3" />
+        <div class="flex gap-2 mt-4">
+          <button onclick="closeModal()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">Annuler</button>
+          <button onclick="saveCheatMeal()" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold">Valider 🍕</button>
+        </div>
+      `);
+    }
+
+    function saveCheatMeal() {
+      const note = document.getElementById('cheat-note').value.trim() || 'Cheat meal plaisir';
+      state.cheatMeals.unshift({
+        id: 'cm_' + Date.now(),
+        date: todayISO(),
+        week: getCurrentWeekKey(),
+        note
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Cheat Meal enregistré dans le Bilan 🍕');
+    }
+
+    function exportJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sport-and-glow-v2-${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Sauvegarde JSON téléchargée ✓');
+      } catch (e) {
+        showToast('Erreur export JSON');
+      }
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.programs) throw new Error('Format invalide');
+          state = { ...getDefaultState(), ...imported };
+          saveState();
+          render();
+          showToast('Données importées ✓');
+        } catch (e) {
+          showToast('Fichier JSON invalide');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /*************************************************************************
+     * 2. ONGLET PROGRAMME (+ SOUS-FENÊTRE SÉANCES BONUS)
+     *************************************************************************/
+    function getSessionById(id, isBonus) {
+      const prog = getPrimaryProgram();
+      const arr = isBonus ? (prog.bonusSessions || []) : prog.sessions;
+      return arr.find(s => s.id === id);
+    }
+
+    function renderProgramme(el) {
+      const prog = getPrimaryProgram();
+
+      if (state.selectedSessionId) {
+        const s = getSessionById(state.selectedSessionId, state.selectedIsBonus);
+        if (s) {
+          renderSessionDetail(el, s, state.selectedIsBonus);
+          return;
+        }
+        state.selectedSessionId = null;
+      }
+
+      const mainDone = prog.sessions.filter(s => s.completed).length;
+      const bonusArr = prog.bonusSessions || [];
+      const bonusDone = bonusArr.filter(s => s.completed).length;
+
+      el.innerHTML = `
+        <section class="space-y-3">
+          <div class="card p-4 cursor-pointer" onclick="state.activeProgramOpen = !state.activeProgramOpen; saveState(); render();">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30">Programme actif</span>
+                <h2 class="text-base font-extrabold text-white mt-2">${escapeHtml(prog.title)}</h2>
+                <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(prog.subtitle)}</p>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-extrabold gradient-text">${mainDone}/8</div>
+                <div class="text-[10px] text-slate-400">${state.activeProgramOpen ? '▲' : '▼'}</div>
+              </div>
+            </div>
+          </div>
+
+          ${state.activeProgramOpen ? `
+            <!-- Les 8 séances principales -->
+            <div class="space-y-2.5">
+              ${prog.sessions.map(s => renderSessionCardButton(s, false)).join('')}
+            </div>
+
+            <!-- NOUVELLE SOUS-FENÊTRE DÉDIÉE : Séances Bonus (4 séances) -->
+            <div class="card overflow-hidden border-pink-400/30 mt-3">
+              <button onclick="state.bonusWindowOpen = !state.bonusWindowOpen; saveState(); render();" class="w-full p-4 flex items-center justify-between text-left">
+                <div>
+                  <div class="text-xs font-extrabold text-pink-300 flex items-center gap-1.5">
+                    <span>✨</span> Séances Bonus (${bonusDone}/4)
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Hip thrust, épaules, gainage latéral &amp; marche inclinée</p>
+                </div>
+                <span class="text-slate-300 text-xs font-bold">${state.bonusWindowOpen ? 'Masquer ▲' : 'Ouvrir ▼'}</span>
+              </button>
+              ${state.bonusWindowOpen ? `
+                <div class="px-3 pb-3 pt-1 border-t border-slate-300/15 space-y-2">
+                  ${bonusArr.map(s => renderSessionCardButton(s, true)).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <button onclick="confirmResetCycle()" class="btn-chrome w-full py-2.5 rounded-xl text-xs font-semibold text-slate-300">
+              Réinitialiser les coches du cycle (nouveau tour)
+            </button>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function renderSessionCardButton(s, isBonus) {
+      const setsTotal = s.exercises.reduce((acc, ex) => acc + ex.checkedSets.length, 0);
+      const setsDone = s.exercises.reduce((acc, ex) => acc + ex.checkedSets.filter(Boolean).length, 0);
+      return `
+        <button onclick="openSession('${s.id}', ${isBonus})" class="w-full text-left card-soft p-3 hover:border-rose-400/50 transition-all active:scale-[0.99] flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xs flex-shrink-0 ${s.completed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : isBonus ? 'bg-pink-500/25 text-pink-200 border border-pink-400/40' : 'gradient-rose text-white border border-white/20'}">
+              ${s.completed ? '✓' : (isBonus ? 'B' : 'S') + s.number}
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-slate-100 truncate">${escapeHtml(s.title)}</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(s.meta)} • ${setsDone}/${setsTotal} séries</div>
+            </div>
+          </div>
+          <span class="text-slate-400 text-lg">›</span>
+        </button>
+      `;
+    }
+
+    function openSession(id, isBonus) {
+      state.selectedSessionId = id;
+      state.selectedIsBonus = Boolean(isBonus);
+      saveState();
+      render();
+    }
+
+    function confirmResetCycle() {
+      openModal(`
+        <h3 class="text-base font-bold text-white">Redémarrer le cycle ?</h3>
+        <p class="text-xs text-slate-300 mt-2">Les coches des séances (principales et bonus) seront remises à zéro. Tes charges et ton historique Bilan sont conservés.</p>
+        <div class="flex gap-2 mt-4">
+          <button onclick="closeModal()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">Annuler</button>
+          <button onclick="doResetCycle()" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold">Réinitialiser</button>
+        </div>
+      `);
+    }
+
+    function doResetCycle() {
+      const prog = getPrimaryProgram();
+      [...prog.sessions, ...(prog.bonusSessions || [])].forEach(s => {
+        s.completed = false;
+        s.completedDate = null;
+        s.exercises.forEach(ex => { ex.checkedSets = Array(Number(ex.sets) || 3).fill(false); });
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast('Cycle remis à neuf ✓');
+    }
+
+    function renderSessionDetail(el, session, isBonus) {
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="state.selectedSessionId = null; saveState(); render();" class="btn-chrome px-3 py-1.5 rounded-full text-xs font-semibold">
+            ← Séances
+          </button>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${session.completed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-rose-500/20 text-rose-300 border border-rose-400/35'}">
+            ${session.completed ? `Validée (${formatDateFR(session.completedDate)})` : (isBonus ? 'Bonus' : 'En cours')}
+          </span>
+        </div>
+
+        <section class="card p-4">
+          <h2 class="text-base font-extrabold text-white">${escapeHtml(session.title)}</h2>
+          <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(session.meta)}</p>
+          <div class="mt-3 space-y-2 text-xs">
+            <div class="card-soft p-2.5 flex gap-2"><span>🔥</span><div><strong class="text-slate-200">Échauffement :</strong> <span class="text-slate-300">${escapeHtml(session.warmup)}</span></div></div>
+            <div class="card-soft p-2.5 flex gap-2"><span>⚡</span><div><strong class="text-slate-200">Finisher :</strong> <span class="text-slate-300">${escapeHtml(session.finisher)}</span></div></div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          ${session.exercises.map((ex, idx) => {
+            const ytId = extractYouTubeId(ex.videoUrl);
+            const thumbBg = ytId
+              ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="Miniature tuto" class="w-full h-full object-cover opacity-90" onerror="this.style.display='none'" />`
+              : `<div class="w-full h-full flex flex-col items-center justify-center p-3 text-center">
+                   <div class="text-[10px] uppercase tracking-widest text-rose-300 font-bold mb-1">Tuto YouTube</div>
+                   <div class="text-xs font-semibold text-slate-200 line-clamp-1">${escapeHtml(ex.name)}</div>
+                 </div>`;
+            return `
+              <div class="card p-3.5 space-y-3">
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-rose-400 font-bold">Exercice ${idx + 1}</div>
+                  <h3 class="text-sm font-bold text-white leading-snug">${escapeHtml(ex.name)}</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(ex.tip)}</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[10px] text-slate-400 mb-1">Séries</label>
+                    <input type="number" min="1" max="10" value="${escapeHtml(ex.sets)}" onchange="updateExerciseField('${session.id}',${isBonus},'${ex.id}','sets',this.value)" class="input-dark w-full px-2 py-1.5 text-xs font-bold text-center" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-400 mb-1">Reps / Temps</label>
+                    <input type="text" value="${escapeHtml(ex.reps)}" onchange="updateExerciseField('${session.id}',${isBonus},'${ex.id}','reps',this.value)" class="input-dark w-full px-2 py-1.5 text-xs font-bold text-center" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-slate-400 mb-1">Charge (${escapeHtml(ex.unit)})</label>
+                    <input type="text" inputmode="decimal" value="${escapeHtml(ex.weight)}" onchange="updateExerciseWeight('${session.id}',${isBonus},'${ex.id}',this.value)" class="input-dark w-full px-2 py-1.5 text-xs font-bold text-center text-rose-300" />
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  ${ex.checkedSets.map((chk, sIdx) => `
+                    <label class="flex items-center gap-1.5 card-soft px-2.5 py-1.5 cursor-pointer">
+                      <input type="checkbox" class="set-checkbox" ${chk ? 'checked' : ''} onchange="toggleSet('${session.id}',${isBonus},'${ex.id}',${sIdx},this.checked)" />
+                      <span class="text-xs font-semibold ${chk ? 'text-rose-300 line-through' : 'text-slate-200'}">S${sIdx + 1}</span>
+                    </label>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-start gap-2">
+                  <a href="${escapeHtml(ex.videoUrl)}" target="_blank" rel="noopener noreferrer" class="yt-thumb flex-1">
+                    ${thumbBg}
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                      <div class="yt-play-btn">
+                        <svg class="w-4 h-4 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                    </div>
+                  </a>
+                  <button onclick="openEditVideoModal('${session.id}',${isBonus},'${ex.id}')" class="btn-chrome p-2.5 rounded-xl flex flex-col items-center gap-1 text-[10px] font-semibold">
+                    <span>✏️</span><span>Lien</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </section>
+
+        <section class="card p-4">
+          <label class="block text-[11px] uppercase tracking-wider text-slate-300 font-semibold mb-2">Notes de la séance</label>
+          <textarea rows="2" oninput="updateSessionNotes('${session.id}',${isBonus},this.value)" placeholder="Réglages machine, sensations..." class="input-dark w-full p-2.5 text-xs resize-none">${escapeHtml(session.notes)}</textarea>
+        </section>
+
+        <div class="flex gap-2 pb-2">
+          <button onclick="switchTab('chrono')" class="btn-chrome px-4 py-3 rounded-xl text-xs font-bold">⏱ Pause</button>
+          <button onclick="validateSession('${session.id}',${isBonus})" class="btn-primary flex-1 py-3 rounded-xl text-sm font-extrabold">
+            ${session.completed ? 'Séance validée ✓' : 'Valider la séance ✓'}
+          </button>
+        </div>
+      `;
+    }
+
+    function updateExerciseField(sessionId, isBonus, exId, field, value) {
+      const s = getSessionById(sessionId, isBonus);
+      const ex = s?.exercises.find(x => x.id === exId);
+      if (!ex) return;
+      if (field === 'sets') {
+        const n = Math.max(1, Math.min(10, parseInt(value, 10) || 1));
+        ex.sets = n;
+        const old = ex.checkedSets || [];
+        ex.checkedSets = Array.from({ length: n }, (_, i) => Boolean(old[i]));
+        saveState();
+        render();
+      } else {
+        ex[field] = value;
+        saveState();
+      }
+      showToast('Mis à jour');
+    }
+
+    function updateExerciseWeight(sessionId, isBonus, exId, value) {
+      const s = getSessionById(sessionId, isBonus);
+      const ex = s?.exercises.find(x => x.id === exId);
+      if (!ex) return;
+      ex.weight = value;
+      const numeric = parseFloat(String(value).replace(',', '.'));
+      if (!isNaN(numeric)) {
+        const key = ex.name;
+        if (!state.weightHistory[key]) state.weightHistory[key] = [];
+        const today = todayISO();
+        const week = getCurrentWeekKey();
+        const idx = state.weightHistory[key].findIndex(h => h.date === today);
+        if (idx >= 0) state.weightHistory[key][idx].weight = numeric;
+        else state.weightHistory[key].push({ date: today, week, weight: numeric });
+      }
+      saveState();
+      showToast('Charge enregistrée dans le Bilan ✓');
+    }
+
+    function toggleSet(sessionId, isBonus, exId, setIdx, checked) {
+      const s = getSessionById(sessionId, isBonus);
+      const ex = s?.exercises.find(x => x.id === exId);
+      if (!ex) return;
+      ex.checkedSets[setIdx] = checked;
+      saveState();
+      render();
+    }
+
+    function updateSessionNotes(sessionId, isBonus, val) {
+      const s = getSessionById(sessionId, isBonus);
+      if (s) { s.notes = val; saveState(); }
+    }
+
+    function openEditVideoModal(sessionId, isBonus, exId) {
+      const s = getSessionById(sessionId, isBonus);
+      const ex = s?.exercises.find(x => x.id === exId);
+      if (!ex) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-white">Lien vidéo YouTube</h3>
+        <input id="modal-yt-url" type="url" value="${escapeHtml(ex.videoUrl)}" class="input-dark w-full px-3 py-2.5 text-xs mt-3" />
+        <div class="flex gap-2 mt-4">
+          <button onclick="closeModal()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">Annuler</button>
+          <button onclick="saveEditVideo('${sessionId}',${isBonus},'${exId}')" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold">Enregistrer</button>
+        </div>
+      `);
+    }
+
+    function saveEditVideo(sessionId, isBonus, exId) {
+      const s = getSessionById(sessionId, isBonus);
+      const ex = s?.exercises.find(x => x.id === exId);
+      const val = document.getElementById('modal-yt-url').value.trim();
+      if (ex && val) { ex.videoUrl = val; saveState(); }
+      closeModal();
+      render();
+      showToast('Lien mis à jour ✓');
+    }
+
+    function validateSession(sessionId, isBonus) {
+      const s = getSessionById(sessionId, isBonus);
+      if (!s) return;
+      const today = todayISO();
+      const week = getCurrentWeekKey();
+      s.completed = true;
+      s.completedDate = today;
+      if (!state.workoutLog.some(l => l.sessionId === s.id && l.date === today)) {
+        state.workoutLog.push({ sessionId: s.id, title: s.title, isBonus: Boolean(isBonus), date: today, week });
+      }
+      saveState();
+      render();
+      showToast('Séance validée ! Bravo 🎉');
+    }
+
+    /*************************************************************************
+     * 3. ONGLET CHRONO
+     *************************************************************************/
+    let chronoMode = 'pause';
+    let pauseDuration = 60, pauseRemaining = 60, pauseInterval = null, pauseRunning = false;
+    let ivWork = 30, ivRest = 15, ivRounds = 3, ivCurrentRound = 1, ivPhase = 'effort', ivRemaining = 30, ivRunning = false, ivTimer = null;
+    let audioCtx = null;
+
+    function playBeep(freq = 880, duration = 0.22, count = 1) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        for (let i = 0; i < count; i++) {
+          const start = audioCtx.currentTime + i * 0.28;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.28, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(start); osc.stop(start + duration + 0.02);
+        }
+      } catch (e) {}
+    }
+
+    function triggerFlash() {
+      const app = document.getElementById('app');
+      app.classList.remove('flash-alert');
+      void app.offsetWidth;
+      app.classList.add('flash-alert');
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function renderChrono(el) {
+      const r = 84, c = 2 * Math.PI * r;
+      if (chronoMode === 'pause') {
+        const offset = c * (1 - (pauseDuration > 0 ? pauseRemaining / pauseDuration : 0));
+        el.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 card p-1.5">
+            <button onclick="chronoMode='pause'; render();" class="py-2 rounded-xl text-xs font-bold btn-primary">Mode Pause</button>
+            <button onclick="chronoMode='interval'; render();" class="py-2 rounded-xl text-xs font-semibold text-slate-300">Intervalles</button>
+          </div>
+          <section class="card p-5 flex flex-col items-center">
+            <div class="relative w-52 h-52 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+                <defs><linearGradient id="roseRing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#be123c"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs>
+                <circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(203,213,225,0.14)" stroke-width="11"/>
+                <circle cx="100" cy="100" r="${r}" fill="none" stroke="url(#roseRing)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 0.3s linear;"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">${pauseRunning ? 'En cours' : 'Prêt'}</span>
+                <span class="text-4xl font-extrabold tabular-nums chrome-text mt-1">${formatTime(pauseRemaining)}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 w-full mt-5">
+              ${[30, 45, 60, 90, 120, 180].map(sec => {
+                const lbl = sec < 60 ? `${sec}s` : sec % 60 === 0 ? `${sec / 60}m` : `${Math.floor(sec / 60)}m${sec % 60}`;
+                return `<button onclick="setPausePreset(${sec})" class="py-2 rounded-xl text-xs font-bold ${pauseDuration === sec ? 'bg-rose-500/25 border border-rose-400 text-rose-200' : 'btn-chrome'}">${lbl}</button>`;
+              }).join('')}
+            </div>
+            <div class="flex gap-2 w-full mt-4">
+              <button onclick="resetPause()" class="btn-chrome px-4 py-3 rounded-xl text-xs font-bold">Reset</button>
+              <button onclick="togglePauseTimer()" class="btn-primary flex-1 py-3 rounded-xl text-sm font-extrabold">${pauseRunning ? 'Pause ❚❚' : 'Start ▶'}</button>
+            </div>
+          </section>
+        `;
+      } else {
+        const total = ivPhase === 'effort' ? ivWork : ivRest;
+        const offset = c * (1 - (total > 0 ? ivRemaining / total : 0));
+        el.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 card p-1.5">
+            <button onclick="chronoMode='pause'; render();" class="py-2 rounded-xl text-xs font-semibold text-slate-300">Mode Pause</button>
+            <button onclick="chronoMode='interval'; render();" class="py-2 rounded-xl text-xs font-bold btn-primary">Intervalles</button>
+          </div>
+          <section class="card p-5 flex flex-col items-center">
+            <div class="relative w-52 h-52 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(203,213,225,0.14)" stroke-width="11"/>
+                <circle cx="100" cy="100" r="${r}" fill="none" stroke="${ivPhase === 'repos' ? '#cbd5e1' : '#f43f5e'}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 0.3s linear;"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-[11px] uppercase tracking-widest font-bold ${ivPhase === 'effort' ? 'text-rose-400' : ivPhase === 'repos' ? 'text-slate-300' : 'text-emerald-400'}">
+                  ${ivPhase === 'effort' ? `Effort • ${ivCurrentRound}/${ivRounds}` : ivPhase === 'repos' ? `Repos • ${ivCurrentRound}/${ivRounds}` : 'Terminé !'}
+                </span>
+                <span class="text-4xl font-extrabold tabular-nums chrome-text mt-1">${formatTime(ivRemaining)}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 w-full mt-5">
+              <div><label class="block text-[10px] text-slate-400 text-center mb-1">Effort (s)</label><input type="number" min="5" value="${ivWork}" onchange="ivWork=Math.max(5,parseInt(this.value,10)||30); if(!ivRunning) resetInterval();" class="input-dark w-full py-2 text-xs font-bold text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 text-center mb-1">Repos (s)</label><input type="number" min="5" value="${ivRest}" onchange="ivRest=Math.max(5,parseInt(this.value,10)||15); if(!ivRunning) resetInterval();" class="input-dark w-full py-2 text-xs font-bold text-center" /></div>
+              <div><label class="block text-[10px] text-slate-400 text-center mb-1">Tours</label><input type="number" min="1" value="${ivRounds}" onchange="ivRounds=Math.max(1,parseInt(this.value,10)||3); if(!ivRunning) resetInterval();" class="input-dark w-full py-2 text-xs font-bold text-center" /></div>
+            </div>
+            <div class="flex gap-2 w-full mt-4">
+              <button onclick="resetInterval()" class="btn-chrome px-4 py-3 rounded-xl text-xs font-bold">Reset</button>
+              <button onclick="toggleIntervalTimer()" class="btn-primary flex-1 py-3 rounded-xl text-sm font-extrabold">${ivRunning ? 'Pause ❚❚' : 'Start ▶'}</button>
+            </div>
+          </section>
+        `;
+      }
+    }
+
+    function setPausePreset(sec) { clearInterval(pauseInterval); pauseRunning = false; pauseDuration = sec; pauseRemaining = sec; render(); }
+    function resetPause() { clearInterval(pauseInterval); pauseRunning = false; pauseRemaining = pauseDuration; render(); }
+    function togglePauseTimer() {
+      if (pauseRunning) { clearInterval(pauseInterval); pauseRunning = false; render(); return; }
+      if (pauseRemaining <= 0) pauseRemaining = pauseDuration;
+      pauseRunning = true; render();
+      pauseInterval = setInterval(() => {
+        pauseRemaining--;
+        if (pauseRemaining <= 0) {
+          pauseRemaining = 0; clearInterval(pauseInterval); pauseRunning = false;
+          playBeep(920, 0.25, 2); triggerFlash(); showToast('Pause terminée !');
+        }
+        if (currentTab === 'chrono' && chronoMode === 'pause') render();
+      }, 1000);
+    }
+
+    function resetInterval() { clearInterval(ivTimer); ivRunning = false; ivCurrentRound = 1; ivPhase = 'effort'; ivRemaining = ivWork; render(); }
+    function toggleIntervalTimer() {
+      if (ivRunning) { clearInterval(ivTimer); ivRunning = false; render(); return; }
+      if (ivPhase === 'fini') resetInterval();
+      ivRunning = true; playBeep(660, 0.14, 1); render();
+      ivTimer = setInterval(() => {
+        ivRemaining--;
+        if (ivRemaining <= 0) {
+          if (ivPhase === 'effort') { ivPhase = 'repos'; ivRemaining = ivRest; playBeep(520, 0.22, 1); triggerFlash(); }
+          else if (ivCurrentRound < ivRounds) { ivCurrentRound++; ivPhase = 'effort'; ivRemaining = ivWork; playBeep(880, 0.18, 2); triggerFlash(); }
+          else { ivPhase = 'fini'; ivRemaining = 0; clearInterval(ivTimer); ivRunning = false; playBeep(1040, 0.28, 3); triggerFlash(); showToast('Intervalles terminés !'); }
+        }
+        if (currentTab === 'chrono' && chronoMode === 'interval') render();
+      }, 1000);
+    }
+
+    /*************************************************************************
+     * 4. ONGLET NUTRITION — JOURNAL, BASE ALIMENTS, RECETTES & COURSES
+     *************************************************************************/
+    function renderNutrition(el) {
+      const checkedCount = state.shoppingList.filter(i => i.checked).length;
+      const dayLog = getDayLog(todayISO());
+      const totals = getDayTotals(todayISO());
+
+      el.innerHTML = `
+        <div class="grid grid-cols-3 gap-1.5 card p-1.5">
+          <button onclick="nutritionSubTab='journal'; render();" class="py-2 rounded-xl text-[11px] font-bold ${nutritionSubTab === 'journal' ? 'btn-primary' : 'text-slate-300'}">Journal</button>
+          <button onclick="nutritionSubTab='recettes'; render();" class="py-2 rounded-xl text-[11px] font-bold ${nutritionSubTab === 'recettes' ? 'btn-primary' : 'text-slate-300'}">Recettes (${state.recipes.length})</button>
+          <button onclick="nutritionSubTab='courses'; render();" class="py-2 rounded-xl text-[11px] font-bold ${nutritionSubTab === 'courses' ? 'btn-primary' : 'text-slate-300'}">Courses (${state.shoppingList.length - checkedCount})</button>
+        </div>
+
+        ${nutritionSubTab === 'journal' ? renderNutritionJournal(dayLog, totals) : ''}
+        ${nutritionSubTab === 'recettes' ? renderNutritionRecipes() : ''}
+        ${nutritionSubTab === 'courses' ? renderNutritionShopping() : ''}
+      `;
+    }
+
+    function renderNutritionJournal(dayLog, totals) {
+      const q = foodSearchQuery.trim().toLowerCase();
+      const matches = q
+        ? state.foodDb.filter(f => f.name.toLowerCase().includes(q)).slice(0, 8)
+        : state.foodDb.slice(0, 6);
+      const selectedFood = state.foodDb.find(f => f.id === selectedFoodId);
+
+      return `
+        <!-- Résumé compact synchronisé -->
+        <section class="card p-3.5 grid grid-cols-4 gap-2 text-center">
+          <div class="card-soft p-2"><div class="text-sm font-extrabold gradient-text">${totals.kcal}</div><div class="text-[9px] text-slate-400">/${GOALS.kcal} kcal</div></div>
+          <div class="card-soft p-2"><div class="text-sm font-extrabold text-pink-300">${totals.p}g</div><div class="text-[9px] text-slate-400">Prot/${GOALS.prot}</div></div>
+          <div class="card-soft p-2"><div class="text-sm font-extrabold text-slate-100">${totals.g}g</div><div class="text-[9px] text-slate-400">Gluc/${GOALS.carbs}</div></div>
+          <div class="card-soft p-2"><div class="text-sm font-extrabold text-slate-300">${totals.l}g</div><div class="text-[9px] text-slate-400">Lip/${GOALS.fat}</div></div>
+        </section>
+
+        <!-- Recherche autocomplétion aliment -->
+        <section class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-white">Ajout rapide d'aliment</h2>
+            <button onclick="openAddFoodModal()" class="text-[11px] font-bold text-pink-300">+ Aliment perso</button>
+          </div>
+          <input id="food-search" type="text" value="${escapeHtml(foodSearchQuery)}" oninput="foodSearchQuery=this.value; renderFoodSuggestions();" placeholder="Tape : poulet, pâtes, œuf, skyr, sardine..." class="input-dark w-full px-3 py-2 text-xs" />
+
+          <div id="food-suggestions" class="flex flex-wrap gap-1.5">
+            ${matches.map(f => `
+              <button type="button" onclick="selectFood('${f.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${selectedFoodId === f.id ? 'bg-rose-500/30 border border-rose-400 text-white' : 'card-soft text-slate-200'}">
+                ${escapeHtml(f.name)}
+              </button>
+            `).join('')}
+          </div>
+
+          ${selectedFood ? `
+            <div class="card-soft p-3 space-y-2 border border-rose-400/35 mt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">${escapeHtml(selectedFood.name)}</span>
+                <span class="text-[10px] text-slate-400">${selectedFood.kcal} kcal / ${selectedFood.ref}${selectedFood.unit}</span>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input id="food-qty" type="number" step="any" min="0.1" value="${selectedFood.unit === 'g' ? 100 : 1}" oninput="updateFoodPreview()" class="input-dark w-24 px-2.5 py-2 text-xs font-bold text-center" />
+                <span class="text-xs text-slate-300 font-semibold">${escapeHtml(selectedFood.unit)}</span>
+                <button onclick="addSelectedFoodToLog()" class="btn-primary flex-1 py-2 rounded-xl text-xs font-bold">+ Ajouter au jour</button>
+              </div>
+              <div id="food-preview" class="text-[11px] text-rose-200 font-semibold"></div>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- Liste des entrées du jour -->
+        <section class="card p-4 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Journal du jour (${formatDateFR(todayISO())})</h3>
+          ${dayLog.entries.length ? dayLog.entries.map(e => `
+            <div class="card-soft px-3 py-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-100 truncate">${escapeHtml(e.name)} <span class="text-slate-400 font-normal">(${escapeHtml(e.qtyLabel)})</span></div>
+                <div class="text-[10px] text-rose-300 font-semibold">${Math.round(e.kcal)} kcal • P:${Math.round(e.p)}g • G:${Math.round(e.g)}g • L:${Math.round(e.l)}g</div>
+              </div>
+              <button onclick="deleteDayEntry('${e.id}')" class="text-slate-500 hover:text-rose-400 px-1.5 text-xs">✕</button>
+            </div>
+          `).join('') : `<p class="text-xs text-slate-400 text-center py-3">Aucun aliment ajouté aujourd'hui.</p>`}
+        </section>
+      `;
+    }
+
+    function renderFoodSuggestions() {
+      const q = foodSearchQuery.trim().toLowerCase();
+      const matches = q ? state.foodDb.filter(f => f.name.toLowerCase().includes(q)).slice(0, 10) : state.foodDb.slice(0, 6);
+      const box = document.getElementById('food-suggestions');
+      if (!box) return;
+      box.innerHTML = matches.length
+        ? matches.map(f => `<button type="button" onclick="selectFood('${f.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold ${selectedFoodId === f.id ? 'bg-rose-500/30 border border-rose-400 text-white' : 'card-soft text-slate-200'}">${escapeHtml(f.name)}</button>`).join('')
+        : `<span class="text-[11px] text-slate-400">Aucun aliment trouvé — ajoute-le avec « + Aliment perso ».</span>`;
+    }
+
+    function selectFood(id) {
+      selectedFoodId = id;
+      render();
+      setTimeout(updateFoodPreview, 0);
+    }
+
+    function updateFoodPreview() {
+      const f = state.foodDb.find(x => x.id === selectedFoodId);
+      const qtyEl = document.getElementById('food-qty');
+      const prevEl = document.getElementById('food-preview');
+      if (!f || !qtyEl || !prevEl) return;
+      const qty = parseFloat(qtyEl.value) || 0;
+      const factor = qty / f.ref;
+      prevEl.textContent = `= ${Math.round(f.kcal * factor)} kcal • Prot: ${(f.p * factor).toFixed(1)}g • Gluc: ${(f.g * factor).toFixed(1)}g • Lip: ${(f.l * factor).toFixed(1)}g`;
+    }
+
+    function addSelectedFoodToLog() {
+      const f = state.foodDb.find(x => x.id === selectedFoodId);
+      const qty = parseFloat(document.getElementById('food-qty')?.value) || 0;
+      if (!f || qty <= 0) return;
+      const factor = qty / f.ref;
+      getDayLog(todayISO()).entries.unshift({
+        id: 'en_' + Date.now(),
+        name: f.name,
+        qtyLabel: `${qty} ${f.unit}`,
+        kcal: f.kcal * factor,
+        p: f.p * factor,
+        g: f.g * factor,
+        l: f.l * factor
+      });
+      selectedFoodId = null;
+      foodSearchQuery = '';
+      saveState();
+      render();
+      showToast(`${f.name} ajouté au jour ✓`);
+    }
+
+    function deleteDayEntry(entryId) {
+      const log = getDayLog(todayISO());
+      log.entries = log.entries.filter(e => e.id !== entryId);
+      saveState();
+      render();
+    }
+
+    function openAddFoodModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold text-white mb-3">Nouvel aliment perso</h3>
+        <form onsubmit="saveCustomFood(event)" class="space-y-2.5">
+          <input id="cf-name" required type="text" placeholder="Nom (ex: Yaourt grec)" class="input-dark w-full px-3 py-2 text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="cf-unit" class="input-dark px-3 py-2 text-xs"><option value="g">pour 100 g</option><option value="unité">par unité</option></select>
+            <input id="cf-kcal" required type="number" step="any" placeholder="Calories" class="input-dark px-3 py-2 text-xs" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="cf-p" required type="number" step="any" placeholder="Prot (g)" class="input-dark px-2.5 py-2 text-xs" />
+            <input id="cf-g" required type="number" step="any" placeholder="Gluc (g)" class="input-dark px-2.5 py-2 text-xs" />
+            <input id="cf-l" required type="number" step="any" placeholder="Lip (g)" class="input-dark px-2.5 py-2 text-xs" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">Annuler</button>
+            <button type="submit" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold">Enregistrer</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveCustomFood(e) {
+      e.preventDefault();
+      const unit = document.getElementById('cf-unit').value;
+      const item = {
+        id: 'f_' + Date.now(),
+        name: document.getElementById('cf-name').value.trim(),
+        unit,
+        ref: unit === 'g' ? 100 : 1,
+        kcal: parseFloat(document.getElementById('cf-kcal').value) || 0,
+        p: parseFloat(document.getElementById('cf-p').value) || 0,
+        g: parseFloat(document.getElementById('cf-g').value) || 0,
+        l: parseFloat(document.getElementById('cf-l').value) || 0
+      };
+      state.foodDb.unshift(item);
+      selectedFoodId = item.id;
+      saveState();
+      closeModal();
+      render();
+      setTimeout(updateFoodPreview, 0);
+      showToast('Aliment perso ajouté ✓');
+    }
+
+    function renderNutritionRecipes() {
+      return `
+        <button onclick="openAddRecipeModal()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold">+ Ajouter une recette</button>
+        <div class="space-y-3.5">
+          ${state.recipes.map(r => `
+            <article class="card overflow-hidden">
+              <div class="relative h-36 w-full bg-[#1b1b26]">
+                <img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" class="w-full h-full object-cover" onerror="this.src='${makeRecipeSvg('Recette', '🍽️', '#881337', '#be185d')}'" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d12]/90 via-transparent to-transparent"></div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-white leading-tight drop-shadow">${escapeHtml(r.title)}</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/70 border border-white/20 text-rose-200 whitespace-nowrap">~${r.kcal} kcal</span>
+                </div>
+              </div>
+              <div class="p-3.5 space-y-2">
+                <div class="text-[11px] text-pink-300 font-semibold">P: ${r.p}g • G: ${r.g}g • L: ${r.l}g</div>
+                <ul class="text-xs text-slate-200 space-y-0.5 list-disc list-inside">${r.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+                <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(r.steps)}</p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button onclick="addRecipeToDayLog('${r.id}')" class="btn-primary py-2 rounded-xl text-[11px] font-bold">+ Journal du jour</button>
+                  <button onclick="addRecipeIngredientsToList('${r.id}')" class="btn-chrome py-2 rounded-xl text-[11px] font-bold">+ Liste courses</button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function addRecipeToDayLog(recipeId) {
+      const r = state.recipes.find(x => x.id === recipeId);
+      if (!r) return;
+      getDayLog(todayISO()).entries.unshift({
+        id: 'en_' + Date.now(),
+        name: r.title,
+        qtyLabel: '1 portion',
+        kcal: Number(r.kcal) || 0,
+        p: Number(r.p) || 0,
+        g: Number(r.g) || 0,
+        l: Number(r.l) || 0
+      });
+      saveState();
+      showToast('Recette ajoutée au journal du jour ✓');
+      render();
+    }
+
+    function addRecipeIngredientsToList(recipeId) {
+      const r = state.recipes.find(x => x.id === recipeId);
+      if (!r) return;
+      r.ingredients.forEach(ing => {
+        const clean = ing.trim();
+        if (clean && !state.shoppingList.some(i => i.text.toLowerCase() === clean.toLowerCase())) {
+          state.shoppingList.push({ id: 'sl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), text: clean, checked: false });
+        }
+      });
+      saveState();
+      showToast('Ingrédients ajoutés aux courses ✓');
+    }
+
+    function openAddRecipeModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold text-white mb-3">Ajouter une recette</h3>
+        <form onsubmit="saveNewRecipe(event)" class="space-y-2.5">
+          <input id="rec-title" required type="text" placeholder="Titre *" class="input-dark w-full px-3 py-2 text-xs" />
+          <div class="grid grid-cols-4 gap-1.5">
+            <input id="rec-kcal" type="number" placeholder="kcal" class="input-dark px-2 py-1.5 text-xs text-center" />
+            <input id="rec-p" type="number" placeholder="P(g)" class="input-dark px-2 py-1.5 text-xs text-center" />
+            <input id="rec-g" type="number" placeholder="G(g)" class="input-dark px-2 py-1.5 text-xs text-center" />
+            <input id="rec-l" type="number" placeholder="L(g)" class="input-dark px-2 py-1.5 text-xs text-center" />
+          </div>
+          <textarea id="rec-ing" required rows="3" placeholder="Ingrédients (1 par ligne) *" class="input-dark w-full p-2.5 text-xs"></textarea>
+          <textarea id="rec-steps" rows="2" placeholder="Étapes..." class="input-dark w-full p-2.5 text-xs"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal()" class="btn-chrome flex-1 py-2.5 rounded-xl text-xs font-semibold">Annuler</button>
+            <button type="submit" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-bold">Ajouter</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewRecipe(e) {
+      e.preventDefault();
+      const title = document.getElementById('rec-title').value.trim();
+      state.recipes.unshift({
+        id: 'r_' + Date.now(),
+        title,
+        image: makeRecipeSvg(title.slice(0, 22), '🍽️', '#881337', '#be185d'),
+        kcal: parseInt(document.getElementById('rec-kcal').value, 10) || 400,
+        p: parseInt(document.getElementById('rec-p').value, 10) || 20,
+        g: parseInt(document.getElementById('rec-g').value, 10) || 40,
+        l: parseInt(document.getElementById('rec-l').value, 10) || 12,
+        ingredients: document.getElementById('rec-ing').value.split('\n').map(s => s.trim()).filter(Boolean),
+        steps: document.getElementById('rec-steps').value.trim()
+      });
+      saveState(); closeModal(); render(); showToast('Recette ajoutée ✓');
+    }
+
+    function renderNutritionShopping() {
+      return `
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold text-white">Liste de courses</h2>
+            <button onclick="confirmNewShoppingWeek()" class="btn-chrome px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-rose-200">Nouvelle semaine</button>
+          </div>
+          <form onsubmit="addShoppingItem(event)" class="flex gap-2">
+            <input id="new-shop-item" type="text" placeholder="Ajouter un article..." class="input-dark flex-1 px-3 py-2 text-xs" />
+            <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">+</button>
+          </form>
+          <div class="space-y-2">
+            ${state.shoppingList.length ? state.shoppingList.map(i => `
+              <div class="card-soft px-3 py-2 flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+                  <input type="checkbox" class="set-checkbox" ${i.checked ? 'checked' : ''} onchange="toggleShopItem('${i.id}', this.checked)" />
+                  <span class="text-xs ${i.checked ? 'text-slate-500 line-through' : 'text-slate-100'} break-words">${escapeHtml(i.text)}</span>
+                </label>
+                <button onclick="deleteShopItem('${i.id}')" class="text-slate-500 text-xs px-1">✕</button>
+              </div>
+            `).join('') : `<p class="text-xs text-slate-400 text-center py-4">Liste neuve et vide !</p>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function addShoppingItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-shop-item');
+      if (!input.value.trim()) return;
+      state.shoppingList.unshift({ id: 'sl_' + Date.now(), text: input.value.trim(), checked: false });
+      input.value = ''; saveState(); render();
+    }
+    function toggleShopItem(id, checked) { const i = state.shoppingList.find(x => x.id === id); if (i) i.checked = checked; saveState(); render(); }
+    function deleteShopItem(id) { state.shoppingList = state.shoppingList.filter(x => x.id !== id); saveState(); render(); }
+    function confirmNewShoppingWeek() {
+      openModal(`
+        <h3 class="text-base font-bold text-white">Nouvelle semaine de courses</h3>
+        <div class="flex flex-col gap-2 mt-4">
+          <button onclick="state.shoppingList.forEach(i=>i.checked=false); saveState(); closeModal(); render(); showToast('Tout décoché ✓');" class="btn-chrome w-full py-2.5 rounded-xl text-xs font-bold">Tout décocher</button>
+          <button onclick="state.shoppingList=[]; saveState(); closeModal(); render(); showToast('Liste vidée à neuf ✓');" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold">Tout vider (liste neuve)</button>
+          <button onclick="closeModal()" class="text-xs text-slate-400 py-1">Annuler</button>
+        </div>
+      `);
+    }
+
+    /*************************************************************************
+     * 5. ONGLET BILAN (+ CHEAT MEALS + MOYENNES + ESTHÉTIQUE)
+     *************************************************************************/
+    function getAllExerciseNames() {
+      const names = new Set(Object.keys(state.weightHistory || {}));
+      const prog = getPrimaryProgram();
+      [...prog.sessions, ...(prog.bonusSessions || [])].forEach(s => s.exercises.forEach(ex => names.add(ex.name)));
+      return Array.from(names);
+    }
+
+    function getWeeklyAverages(weekKey) {
+      const days = Object.entries(state.dailyLogs || {}).filter(([iso]) => getCurrentWeekKey(new Date(iso + 'T12:00:00')) === weekKey);
+      if (!days.length) return { avgKcal: 0, avgWater: 0, count: 0 };
+      let sumK = 0, sumW = 0;
+      days.forEach(([iso]) => {
+        const t = getDayTotals(iso);
+        sumK += t.kcal;
+        sumW += t.waterMl;
+      });
+      return { avgKcal: Math.round(sumK / days.length), avgWater: (sumW / days.length / 1000).toFixed(2).replace('.', ','), count: days.length };
+    }
+
+    function buildLineChartSVG(points, unit = 'kg') {
+      if (!points || !points.length) return `<div class="text-xs text-slate-400 text-center py-5">Aucune donnée enregistrée.</div>`;
+      const w = 320, h = 140, padL = 34, padR = 14, padT = 18, padB = 26;
+      const vals = points.map(p => Number(p.val));
+      const minV = Math.min(...vals), maxV = Math.max(...vals), range = maxV - minV || 1;
+      const xPos = i => points.length === 1 ? (w + padL - padR) / 2 : padL + (i / (points.length - 1)) * (w - padL - padR);
+      const yPos = v => padT + (1 - (v - minV) / range) * (h - padT - padB);
+      const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i).toFixed(1)} ${yPos(p.val).toFixed(1)}`).join(' ');
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="rgba(203,213,225,0.12)" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="rgba(203,213,225,0.22)"/>
+          <text x="4" y="${padT + 4}" fill="#94a3b8" font-size="9">${maxV}${unit}</text>
+          <text x="4" y="${h - padB}" fill="#94a3b8" font-size="9">${minV}${unit}</text>
+          <path d="${d}" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          ${points.map((p, i) => `
+            <circle cx="${xPos(i)}" cy="${yPos(p.val)}" r="4" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+            <text x="${xPos(i)}" y="${h - 9}" fill="#cbd5e1" font-size="8.5" text-anchor="middle">${escapeHtml(p.label)}</text>
+            <text x="${xPos(i)}" y="${yPos(p.val) - 8}" fill="#f9a8d4" font-size="9" font-weight="700" text-anchor="middle">${p.val}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function renderBilan(el) {
+      const names = getAllExerciseNames();
+      if (!names.includes(selectedExerciseChart)) selectedExerciseChart = names[0] || '';
+      const weightPts = (state.weightHistory[selectedExerciseChart] || []).map(h => ({ val: h.weight, label: (h.week.split('-')[1] || h.date.slice(5)) }));
+
+      const weekAvgs = getWeeklyAverages(bilanWeek);
+      const weekSessions = state.workoutLog.filter(l => l.week === bilanWeek).length;
+      const weekCheats = state.cheatMeals.filter(c => c.week === bilanWeek);
+
+      const mWeights = [...state.measurements].reverse().filter(m => m.poids && !isNaN(parseFloat(m.poids))).map(m => ({ val: parseFloat(m.poids), label: m.date.slice(5) }));
+
+      el.innerHTML = `
+        <!-- Résumé semaine -->
+        <section class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider chrome-text">Semaine ${escapeHtml(bilanWeek)}</h2>
+            <button onclick="exportJSON()" class="btn-chrome px-2.5 py-1 rounded-lg text-[10px] font-bold">⤓ JSON</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="card-soft p-2.5"><div class="text-base font-extrabold gradient-text">${weekSessions}</div><div class="text-[10px] text-slate-400">Séances</div></div>
+            <div class="card-soft p-2.5"><div class="text-base font-extrabold text-white">${weekAvgs.avgKcal || '—'}</div><div class="text-[10px] text-slate-400">kcal moy.</div></div>
+            <div class="card-soft p-2.5"><div class="text-base font-extrabold text-sky-300">${weekAvgs.count ? weekAvgs.avgWater + 'L' : '—'}</div><div class="text-[10px] text-slate-400">Eau moy.</div></div>
+          </div>
+        </section>
+
+        <!-- Évolution des charges -->
+        <section class="card p-4 space-y-2.5">
+          <h2 class="text-sm font-extrabold text-white">Évolution des charges</h2>
+          <select onchange="selectedExerciseChart=this.value; render();" class="input-dark w-full px-3 py-2 text-xs font-semibold">
+            ${names.map(n => `<option value="${escapeHtml(n)}" ${n === selectedExerciseChart ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}
+          </select>
+          <div class="card-soft p-2">${buildLineChartSVG(weightPts, 'kg')}</div>
+        </section>
+
+        <!-- Historique des Cheat Meals -->
+        <section class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-white">Historique Cheat Meals 🍕</h2>
+            <span class="text-[11px] font-bold text-pink-300">${weekCheats.length} cette sem. • ${state.cheatMeals.length} total</span>
+          </div>
+          ${state.cheatMeals.length ? `
+            <div class="space-y-1.5 max-h-44 overflow-y-auto">
+              ${state.cheatMeals.map(cm => `
+                <div class="card-soft px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                  <div><span class="font-bold text-rose-300">${formatDateFR(cm.date)}</span> — <span class="text-slate-200">${escapeHtml(cm.note)}</span></div>
+                  <button onclick="deleteCheatMeal('${cm.id}')" class="text-slate-500 hover:text-rose-400 px-1">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="text-xs text-slate-400">Aucun cheat meal enregistré pour l'instant.</p>`}
+        </section>
+
+        <!-- Sous-onglet discret Esthétique (mensurations + courbe) -->
+        <section class="card overflow-hidden">
+          <button onclick="aestheticsOpen=!aestheticsOpen; render();" class="w-full p-4 flex items-center justify-between text-left">
+            <span class="text-xs font-bold text-slate-300">✨ Esthétique &amp; mensurations</span>
+            <span class="text-slate-400 text-xs">${aestheticsOpen ? 'Masquer ▲' : 'Ouvrir ▼'}</span>
+          </button>
+          ${aestheticsOpen ? `
+            <div class="px-4 pb-4 pt-2 border-t border-slate-300/15 space-y-3">
+              ${mWeights.length ? `<div class="card-soft p-2">${buildLineChartSVG(mWeights, 'kg')}</div>` : ''}
+              <form onsubmit="saveMeasurement(event)" class="grid grid-cols-2 gap-2">
+                <input id="m-date" type="date" value="${todayISO()}" required class="input-dark col-span-2 px-2.5 py-1.5 text-xs" />
+                <input id="m-poids" type="text" placeholder="Poids (kg)" class="input-dark px-2.5 py-1.5 text-xs" />
+                <input id="m-taille" type="text" placeholder="Taille (cm)" class="input-dark px-2.5 py-1.5 text-xs" />
+                <input id="m-hanches" type="text" placeholder="Hanches (cm)" class="input-dark px-2.5 py-1.5 text-xs" />
+                <input id="m-cuisses" type="text" placeholder="Cuisses (cm)" class="input-dark px-2.5 py-1.5 text-xs" />
+                <input id="m-bras" type="text" placeholder="Bras (cm)" class="input-dark px-2.5 py-1.5 text-xs" />
+                <input id="m-poitrine" type="text" placeholder="Poitrine (cm)" class="input-dark px-2.5 py-1.5 text-xs" />
+                <button type="submit" class="btn-primary col-span-2 py-2 rounded-xl text-xs font-bold">+ Enregistrer</button>
+              </form>
+              <div class="space-y-1.5 max-h-48 overflow-y-auto">
+                ${state.measurements.map(m => `
+                  <div class="card-soft p-2.5 flex items-start justify-between gap-2 text-xs">
+                    <div>
+                      <div class="font-bold text-rose-300">${formatDateFR(m.date)}</div>
+                      <div class="text-[11px] text-slate-200 flex flex-wrap gap-x-2">
+                        ${m.poids ? `<span>Poids: <b>${escapeHtml(m.poids)}kg</b></span>` : ''}
+                        ${m.taille ? `<span>Taille: <b>${escapeHtml(m.taille)}cm</b></span>` : ''}
+                        ${m.hanches ? `<span>Hanches: <b>${escapeHtml(m.hanches)}cm</b></span>` : ''}
+                        ${m.cuisses ? `<span>Cuisses: <b>${escapeHtml(m.cuisses)}cm</b></span>` : ''}
+                        ${m.bras ? `<span>Bras: <b>${escapeHtml(m.bras)}cm</b></span>` : ''}
+                        ${m.poitrine ? `<span>Poitrine: <b>${escapeHtml(m.poitrine)}cm</b></span>` : ''}
+                      </div>
+                    </div>
+                    <button onclick="state.measurements=state.measurements.filter(x=>x.id!=='${m.id}'); saveState(); render();" class="text-slate-500 px-1">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function deleteCheatMeal(id) {
+      state.cheatMeals = state.cheatMeals.filter(c => c.id !== id);
+      saveState(); render();
+    }
+
+    function saveMeasurement(e) {
+      e.preventDefault();
+      state.measurements.unshift({
+        id: 'm_' + Date.now(),
+        date: document.getElementById('m-date').value || todayISO(),
+        poids: document.getElementById('m-poids').value.trim(),
+        taille: document.getElementById('m-taille').value.trim(),
+        hanches: document.getElementById('m-hanches').value.trim(),
+        cuisses: document.getElementById('m-cuisses').value.trim(),
+        bras: document.getElementById('m-bras').value.trim(),
+        poitrine: document.getElementById('m-poitrine').value.trim()
+      });
+      saveState(); render(); showToast('Mensurations enregistrées ✓');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => render());
+  </script>
+</body>
+</html>
